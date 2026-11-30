@@ -1,26 +1,38 @@
-name: Generate contribution snake
+name: Generate profile graphics
 
 on:
   schedule:
-    - cron: "17 3 * * *"
-  workflow_dispatch:
+    - cron: "17 3 * * *"   # every day
+  workflow_dispatch:         # run by hand from the Actions tab
+  # No push/pull_request triggers: nobody else can make this workflow run.
 
 permissions:
-  contents: write
+  contents: write            # only needed to publish the images to the 'output' branch
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
-      - uses: Platane/snk@v3
+      # Every action is pinned to an exact commit, so its code can't change under you.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-light.svg?color_snake=#202220&color_dots=#eeeeeb,#c9d3f8,#7d97ec,#2152e7,#202220
             dist/snake-dark.svg?color_snake=#ededea&color_dots=#1a1c1a,#1b2f6b,#1f44b8,#2152e7,#ededea
 
-      - uses: crazy-max/ghaction-github-pages@v4
+      # Your read-only token is only visible to this one step, which runs your own script.
+      - name: Build stats card
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        run: python3 scripts/stats.py "${{ github.repository_owner }}" dist
+
+      - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
           target_branch: output
           build_dir: dist
