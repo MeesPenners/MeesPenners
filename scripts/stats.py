@@ -92,8 +92,10 @@ def draw(theme, totals, years, langs):
     c = THEMES[theme]
     W, H = 1200, 360
     out = []
-    metrics = [("Commits", totals["commits"]), ("Pull requests", totals["prs"]),
-               ("Issues", totals["issues"]), ("Years active", years)]
+    contributions = (totals["commits"] + totals["prs"] + totals["issues"]
+                     + totals["reviews"] + totals["private"])
+    metrics = [("Contributions", contributions), ("Commits", totals["commits"]),
+               ("Pull requests", totals["prs"]), ("Years active", years)]
     col = (W - 48) / 4
     for i, (label, val) in enumerate(metrics):
         x = 24 + i * col
@@ -124,7 +126,7 @@ def draw(theme, totals, years, langs):
         out.append(t(legend_x + 12, y0 + h + 32, label, MONO, 12, c["text"]))
         legend_x += 12 + len(label) * 7.2 + 28
     out.append(f'<line x1="0" y1="{H - 32}" x2="{W}" y2="{H - 32}" stroke="{c["rule"]}"/>')
-    note = "all years · public + private, counts only"
+    note = "all years · contributions include private work, as a count only"
     out.append(t(24, H - 10, note, SANS, 12, c["muted"]))
     out.append(t(W - 24, H - 10, f"updated {dt.date.today().isoformat()}", MONO, 12, c["muted"], anchor="end"))
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">'
@@ -141,7 +143,8 @@ def main():
     for theme in THEMES:
         with open(os.path.join(out_dir, f"stats-{theme}.svg"), "w") as f:
             f.write(draw(theme, totals, years, langs))
-    print(f"commits={totals['commits']} prs={totals['prs']} issues={totals['issues']} years={years} "
+    print(f"commits={totals['commits']} prs={totals['prs']} issues={totals['issues']} "
+          f"reviews={totals['reviews']} private={totals['private']} years={years} "
           f"languages={len(langs)}")
 
 
