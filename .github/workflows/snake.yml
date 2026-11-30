@@ -19,18 +19,19 @@ jobs:
         with:
           persist-credentials: false
 
+      # Your read-only token is only visible to this one step, which runs your own script.
+      - name: Build stats card
+        env:
+          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
+        # Runs before the snake step: that step runs in Docker as root and would lock the folder.
+        run: python3 scripts/stats.py "${{ github.repository_owner }}" dist
+
       - uses: Platane/snk@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
             dist/snake-light.svg?color_snake=#202220&color_dots=#eeeeeb,#c9d3f8,#7d97ec,#2152e7,#202220
             dist/snake-dark.svg?color_snake=#ededea&color_dots=#1a1c1a,#1b2f6b,#1f44b8,#2152e7,#ededea
-
-      # Your read-only token is only visible to this one step, which runs your own script.
-      - name: Build stats card
-        env:
-          STATS_TOKEN: ${{ secrets.STATS_TOKEN }}
-        run: python3 scripts/stats.py "${{ github.repository_owner }}" dist
 
       - uses: crazy-max/ghaction-github-pages@1d6ee9b181a81033a16bd707a1401afa978daab4 # v5.0.0
         with:
