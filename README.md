@@ -34,10 +34,7 @@ public class Mees : Developer
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/dark/section-activity.svg"><img src="./assets/light/section-activity.svg" width="100%" alt="Activity" /></picture>
 
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=MeesPenners&show_icons=true&include_all_commits=true&hide_border=false&border_radius=17&bg_color=00000000&title_color=ededea&text_color=9a9d96&icon_color=2152e7&border_color=30332f"><img height="170" src="https://github-readme-stats.vercel.app/api?username=MeesPenners&show_icons=true&include_all_commits=true&hide_border=false&border_radius=17&bg_color=00000000&title_color=202220&text_color=686b64&icon_color=2152e7&border_color=d9dbd5" alt="GitHub stats" /></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=MeesPenners&layout=compact&hide_border=false&border_radius=17&bg_color=00000000&title_color=ededea&text_color=9a9d96&icon_color=2152e7&border_color=30332f"><img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=MeesPenners&layout=compact&hide_border=false&border_radius=17&bg_color=00000000&title_color=202220&text_color=686b64&icon_color=2152e7&border_color=d9dbd5" alt="Top languages" /></picture>
-</p>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MeesPenners/MeesPenners/output/stats-dark.svg"><img width="100%" src="https://raw.githubusercontent.com/MeesPenners/MeesPenners/output/stats-light.svg" alt="GitHub stats: commits, pull requests, issues, years active and languages" /></picture>
 
 <p align="center">
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=MeesPenners&background=00000000&border_radius=17&ring=2152E7&fire=2152E7&border=30332F&stroke=30332F&currStreakNum=EDEDEA&sideNums=EDEDEA&currStreakLabel=EDEDEA&sideLabels=9A9D96&dates=9A9D96"><img  src="https://streak-stats.demolab.com?user=MeesPenners&background=00000000&border_radius=17&ring=2152E7&fire=2152E7&border=D9DBD5&stroke=D9DBD5&currStreakNum=202220&sideNums=202220&currStreakLabel=202220&sideLabels=686B64&dates=686B64" alt="GitHub streak" /></picture>
